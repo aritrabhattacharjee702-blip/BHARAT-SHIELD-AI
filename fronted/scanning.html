@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Analysis | BHARAT SHIELD AI</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/scanning.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">BHARAT <span>SHIELD AI</span></div>
+        <nav>
+            <a href="/">HOME</a>
+            <a href="/detection.html">DETECTION</a>
+        </nav>
+    </header>
+
+
+    <main class="scanning-page">
+
+        <div class="analysis-header">
+            <div>
+                <span class="section-tag">BHARAT SHIELD AI / FORENSIC ENGINE</span>
+                <h1 id="scanTitle">INITIALIZING ANALYSIS</h1>
+                <p id="scanDescription">
+                    Preparing uploaded media for forensic inspection.
+                </p>
+            </div>
+
+            <div class="analysis-indicator">
+                <span class="status-dot"></span>
+                SYSTEM ACTIVE
+            </div>
+        </div>
+
+        <div class="analysis-dashboard">
+
+            <!-- MAIN MEDIA PANEL -->
+
+            <section class="analysis-main-panel">
+
+                <div class="panel-heading">
+                    <span>PRIMARY MEDIA ANALYSIS</span>
+                    <span id="mediaLabel">MEDIA INPUT</span>
+                </div>
+
+                <div class="scan-visual" id="scanVisual">
+                    <!-- Uploaded image, video or audio appears here -->
+                </div>
+
+                <div class="scan-information">
+
+                    <div class="scan-status">
+                        <span class="status-dot"></span>
+                        <span id="scanStatus">INITIALIZING...</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="scanProgress"></div>
+                    </div>
+
+                    <p id="scanPercentage">0%</p>
+
+                </div>
+
+            </section>
+
+            <!-- ANALYSIS SIDEBAR -->
+
+            <aside class="analysis-sidebar" id="analysisModules">
+
+                <div class="analysis-module">
+                    <h3>VISUAL ANALYSIS</h3>
+                    <p>Waiting for analysis data...</p>
+                </div>
+
+                <div class="analysis-module">
+                    <h3>SIGNAL ANALYSIS</h3>
+                    <p>Waiting for signal data...</p>
+                </div>
+
+                <div class="analysis-module">
+                    <h3>TEMPORAL ANALYSIS</h3>
+                    <p>Waiting for temporal data...</p>
+                </div>
+
+                <div class="analysis-module">
+                    <h3>MEDIA INFORMATION</h3>
+                    <p id="fileInformation">Loading media information...</p>
+                </div>
+
+            </aside>
+
+        </div>
+
+        <p class="scan-disclaimer">
+            Analysis visualizations are demonstrations until AI backend integration.
+        </p>
+
+    </main>
+
+
+    <script type="module" src="/js/scanning.js"></script>
+
+</body>
+
+</html>

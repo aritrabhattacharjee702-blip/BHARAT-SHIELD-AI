@@ -1,0 +1,37 @@
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Node
+node_modules/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Datasets
+dataset/
+archive/
+ai_model/dataset/
+ai_model/real/
+ai_model/fake/
+
+# Test images
+*.jpg
+*.jpeg
+*.png
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db
+
+dataset
+
+ai_model/fake
+ai_model/real
+ai_model/processed
+ai_model/models_empty_backup

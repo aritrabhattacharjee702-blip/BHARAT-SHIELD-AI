@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Detection | Bharat Shield AI</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script type="module" src="/js/detection.js"></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">BHARAT <span>SHIELD AI</span></div>
+
+        <nav>
+            <a href="/">HOME</a>
+            <a href="/#about">ABOUT</a>
+        </nav>
+    </header>
+
+    <main class="detection-page">
+
+        <div class="section-heading">
+            <span class="section-tag">BHARAT SHIELD AI / ANALYSIS</span>
+            <h1>Media Detection</h1>
+            <p>Select the type of media you want to verify.</p>
+        </div>
+
+        <div class="upload-options">
+
+            <label class="upload-card">
+                <span class="upload-icon">▧</span>
+                <h3>Image Detection</h3>
+                <p>JPG, PNG, WEBP</p>
+                <input type="file" id="imageInput" accept="image/*" hidden>
+                <span class="upload-button">Choose Image</span>
+            </label>
+
+            <label class="upload-card">
+                <span class="upload-icon">▶</span>
+                <h3>Video Detection</h3>
+                <p>MP4, MOV, WEBM</p>
+                <input type="file" id="videoInput" accept="video/*" hidden>
+                <span class="upload-button">Choose Video</span>
+            </label>
+
+            <label class="upload-card">
+                <span class="upload-icon">♫</span>
+                <h3>Audio Detection</h3>
+                <p>MP3, WAV, M4A</p>
+                <input type="file" id="audioInput" accept="audio/*" hidden>
+                <span class="upload-button">Choose Audio</span>
+            </label>
+
+        </div>
+        <!-- DRAG AND DROP UPLOAD ZONE -->
+
+        <div class="drop-zone" id="dropZone">
+
+            <div class="drop-icon">⬆</div>
+
+            <h3>Drag & Drop Your Media</h3>
+
+            <p>Drop your image, video or audio file here</p>
+
+            <span>OR</span>
+
+            <label for="dropInput" class="browse-button">
+                BROWSE FILES
+            </label>
+
+            <input type="file" id="dropInput" accept="image/*,video/*,audio/*" hidden>
+
+            <small>Supported: JPG, PNG, MP4, MOV, MP3, WAV</small>
+
+        </div>
+        <div id="mediaPreview"></div>
+
+        <button id="analyzeButton" disabled>
+            START ANALYSIS →
+        </button>
+
+        <a class="back-home" href="/">← Back to Home</a>
+
+    </main>
+
+</body>
+
+</html>
