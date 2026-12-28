@@ -40,6 +40,10 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
 allow_origins=[
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
     "http://localhost:5500",
     "http://127.0.0.1:5500",
 ],
@@ -77,7 +81,10 @@ model.fc = nn.Linear(
 )
 
 model.load_state_dict(checkpoint["model_state_dict"])
+del checkpoint
 
+import gc
+gc.collect()
 model = model.to(device)
 model.eval()
 
