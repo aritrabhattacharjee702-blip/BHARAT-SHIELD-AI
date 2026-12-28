@@ -25,7 +25,7 @@ let previewURL = null;
 // OPEN INDEXED DATABASE
 // ==========================================
 
-const request = indexedDB.open("BharatShieldDB", 1);
+const request = indexedDB.open("BharatShieldDB", 2);
 
 request.onsuccess = () => {
 

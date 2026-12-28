@@ -125,7 +125,7 @@ analyzeButton.addEventListener("click", async () => {
     sessionStorage.setItem("mediaFileName", selectedFile.name);
     sessionStorage.setItem("mediaFileType", selectedFile.type);
 
-    const request = indexedDB.open("BharatShieldDB", 1);
+    const request = indexedDB.open("BharatShieldDB", 2);
 
     request.onupgradeneeded = () => {
         const db = request.result;
