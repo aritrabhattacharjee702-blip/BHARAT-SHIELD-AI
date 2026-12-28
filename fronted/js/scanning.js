@@ -1,3 +1,8 @@
+// ==========================================
+// BHARAT SHIELD AI - REAL AI SCANNING SYSTEM
+// ==========================================
+
+const API_URL = "https://acrylic-comparing-fitted-pieces.trycloudflare.com/predict";
 
 const scanTitle = document.getElementById("scanTitle");
 const scanDescription = document.getElementById("scanDescription");
@@ -15,15 +20,20 @@ const fileName = sessionStorage.getItem("mediaFileName");
 
 let previewURL = null;
 
-// Open IndexedDB
+
+// ==========================================
+// OPEN INDEXED DATABASE
+// ==========================================
+
 const request = indexedDB.open("BharatShieldDB", 1);
 
 request.onsuccess = () => {
+
     const db = request.result;
 
     if (!db.objectStoreNames.contains("media")) {
         db.close();
-        showError();
+        showError("Uploaded media storage not found.");
         return;
     }
 
@@ -31,32 +41,45 @@ request.onsuccess = () => {
     const store = transaction.objectStore("media");
     const getRequest = store.get("currentMedia");
 
-    getRequest.onsuccess = () => {
+    getRequest.onsuccess = async () => {
+
         const file = getRequest.result;
         db.close();
 
         if (!file || !mediaType || !fileName) {
-            showError();
+            showError("Uploaded image not found.");
+            return;
+        }
+
+        if (!mediaType.startsWith("image/")) {
+            showError("Currently, only image detection is available.");
             return;
         }
 
         previewURL = URL.createObjectURL(file);
 
-        displayMedia(file);
-        startDemoAnimation();
+        displayImage(file);
+
+        await startRealAnalysis(file);
     };
 
     getRequest.onerror = () => {
         db.close();
-        showError();
+        showError("Unable to retrieve uploaded image.");
     };
 };
 
-request.onerror = showError;
+request.onerror = () => {
+    showError("Unable to open media storage.");
+};
 
 
-// Display media information
+// ==========================================
+// DISPLAY IMAGE
+// ==========================================
+
 function displayFileInformation(file) {
+
     const size = (file.size / (1024 * 1024)).toFixed(2);
 
     fileInformation.textContent =
@@ -64,33 +87,29 @@ function displayFileInformation(file) {
 }
 
 
-// IMAGE ANALYSIS
-function showImageAnalysis(file) {
+function displayImage(file) {
 
     scanTitle.textContent = "IMAGE FORENSIC ANALYSIS";
+
     scanDescription.textContent =
-        "Inspecting the uploaded image through visual analysis modules.";
+        "Your uploaded image is being analyzed by BHARAT SHIELD AI.";
 
     scanStatus.textContent = "IMAGE ANALYSIS INITIALIZED";
+
     mediaLabel.textContent = "IMAGE INPUT";
 
     scanVisual.innerHTML = `
         <div class="image-forensic-layout">
-
             <div class="forensic-image">
                 <img src="${previewURL}" alt="Uploaded image">
-
                 <div class="face-mesh">
                     <div class="mesh-points"></div>
                 </div>
-
                 <div class="media-scan-line"></div>
-
                 <span class="image-overlay-label">
-                    VISUAL INSPECTION
+                    AI VISUAL INSPECTION
                 </span>
             </div>
-
         </div>
     `;
 
@@ -100,21 +119,21 @@ function showImageAnalysis(file) {
             <div class="analysis-mini-image">
                 <img src="${previewURL}" alt="Image preview">
             </div>
-            <p>Image received for inspection</p>
+            <p>Image received successfully</p>
         </div>
 
         <div class="analysis-module">
-            <h3>FACIAL LANDMARKS</h3>
+            <h3>AI MODEL</h3>
             <div class="module-animation">
                 <span></span><span></span><span></span>
                 <span></span><span></span>
             </div>
-            <p>Illustrative facial tracking</p>
+            <p>ResNet18 model processing</p>
         </div>
 
         <div class="analysis-module">
             <h3>IMAGE INTEGRITY</h3>
-            <p>Awaiting AI backend</p>
+            <p id="aiModuleStatus">Awaiting AI prediction</p>
         </div>
 
         <div class="analysis-module">
@@ -124,198 +143,106 @@ function showImageAnalysis(file) {
     `;
 
     fileInformation = document.getElementById("fileInformation");
+
     displayFileInformation(file);
 }
 
 
-// VIDEO ANALYSIS
-function showVideoAnalysis(file) {
+// ==========================================
+// REAL AI PREDICTION
+// ==========================================
 
-    scanTitle.textContent = "VIDEO FORENSIC ANALYSIS";
-    scanDescription.textContent =
-        "Inspecting the uploaded video and its visual frames.";
+async function startRealAnalysis(file) {
 
-    scanStatus.textContent = "VIDEO ANALYSIS INITIALIZED";
-    mediaLabel.textContent = "VIDEO INPUT";
+    let progress = 0;
 
-    scanVisual.innerHTML = `
-        <div class="video-forensic-layout">
+    scanStatus.textContent = "CONNECTING TO AI BACKEND";
 
-            <div class="forensic-video">
-                <video src="${previewURL}" controls muted autoplay playsinline></video>
+    const progressTimer = setInterval(() => {
 
-                <div class="video-detection-frame"></div>
+        if (progress < 90) {
+            progress += 1;
+            scanProgress.style.width = progress + "%";
+            scanPercentage.textContent = progress + "%";
+        }
 
-                <div class="media-scan-line"></div>
+    }, 150);
 
-                <span class="image-overlay-label">
-                    FRAME INSPECTION
-                </span>
-            </div>
+    try {
 
-            <div class="video-frame-timeline">
-                <span>FRAME 01</span>
-                <span>FRAME 02</span>
-                <span>FRAME 03</span>
-                <span>FRAME 04</span>
-                <span>FRAME 05</span>
-            </div>
+        const formData = new FormData();
+        formData.append("file", file, fileName);
 
-        </div>
-    `;
+        scanStatus.textContent = "AI MODEL ANALYZING IMAGE";
 
-    analysisModules.innerHTML = `
-        <div class="analysis-module">
-            <h3>VIDEO PREVIEW</h3>
-            <p>Uploaded video loaded</p>
-        </div>
+        document.getElementById("aiModuleStatus").textContent =
+            "ResNet18 prediction in progress";
 
-        <div class="analysis-module">
-            <h3>FRAME ANALYSIS</h3>
-            <div class="module-animation">
-                <span></span><span></span><span></span>
-                <span></span><span></span>
-            </div>
-            <p>Illustrative frame inspection</p>
-        </div>
+        const response = await fetch(API_URL, {
+            method: "POST",
+            body: formData
+        });
 
-        <div class="analysis-module">
-            <h3>TEMPORAL ANALYSIS</h3>
-            <p>Awaiting AI backend</p>
-        </div>
+        const result = await response.json();
 
-        <div class="analysis-module">
-            <h3>MEDIA INFORMATION</h3>
-            <p id="fileInformation"></p>
-        </div>
-    `;
+        if (!response.ok) {
+            throw new Error(result.detail || "AI prediction failed.");
+        }
 
-    fileInformation = document.getElementById("fileInformation");
-    displayFileInformation(file);
-}
+        // SAVE ACTUAL AI RESULT
+        sessionStorage.setItem(
+            "aiResult",
+            JSON.stringify(result)
+        );
 
+        clearInterval(progressTimer);
 
-// AUDIO ANALYSIS
-function showAudioAnalysis(file) {
+        scanProgress.style.width = "100%";
+        scanPercentage.textContent = "100%";
 
-    scanTitle.textContent = "AUDIO FORENSIC ANALYSIS";
-    scanDescription.textContent =
-        "Inspecting the uploaded audio signal.";
+        scanStatus.textContent = "AI ANALYSIS COMPLETE";
 
-    scanStatus.textContent = "AUDIO ANALYSIS INITIALIZED";
-    mediaLabel.textContent = "AUDIO INPUT";
+        scanDescription.textContent =
+            "Your image has been successfully analyzed by the AI model.";
 
-    scanVisual.innerHTML = `
-        <div class="audio-forensic-layout">
+        document.getElementById("aiModuleStatus").textContent =
+            "AI prediction completed successfully";
 
-            <div class="audio-icon">♫</div>
+        setTimeout(() => {
+            window.location.href = "/results.html";
+        }, 1200);
 
-            <h2>AUDIO SIGNAL INSPECTION</h2>
+    } catch (error) {
 
-            <div class="audio-wave">
-                ${Array.from({ length: 45 }, () =>
-        "<span></span>"
-    ).join("")}
-            </div>
+        clearInterval(progressTimer);
 
-            <audio src="${previewURL}" controls></audio>
-
-            <p>FREQUENCY VISUALIZATION</p>
-
-        </div>
-    `;
-
-    analysisModules.innerHTML = `
-        <div class="analysis-module">
-            <h3>AUDIO SIGNAL</h3>
-            <p>Uploaded audio loaded</p>
-        </div>
-
-        <div class="analysis-module">
-            <h3>FREQUENCY ANALYSIS</h3>
-            <div class="module-animation">
-                <span></span><span></span><span></span>
-                <span></span><span></span>
-            </div>
-            <p>Illustrative frequency display</p>
-        </div>
-
-        <div class="analysis-module">
-            <h3>VOICE INTEGRITY</h3>
-            <p>Awaiting AI backend</p>
-        </div>
-
-        <div class="analysis-module">
-            <h3>MEDIA INFORMATION</h3>
-            <p id="fileInformation"></p>
-        </div>
-    `;
-
-    fileInformation = document.getElementById("fileInformation");
-    displayFileInformation(file);
-}
-
-
-// SELECT MEDIA TYPE
-function displayMedia(file) {
-
-    if (mediaType.startsWith("image/")) {
-        showImageAnalysis(file);
-
-    } else if (mediaType.startsWith("video/")) {
-        showVideoAnalysis(file);
-
-    } else if (mediaType.startsWith("audio/")) {
-        showAudioAnalysis(file);
-
-    } else {
-        showError();
+        showError("AI analysis failed: " + error.message);
     }
 }
 
 
-// DEMONSTRATION PROGRESS
-function startDemoAnimation() {
+// ==========================================
+// ERROR HANDLING
+// ==========================================
 
-    let progress = 0;
+function showError(message) {
 
-    const scanTimer = setInterval(() => {
-
-        progress += 1;
-
-        scanProgress.style.width = progress + "%";
-        scanPercentage.textContent = progress + "%";
-
-        if (progress >= 100) {
-
-            clearInterval(scanTimer);
-
-            scanStatus.textContent = "VISUAL DEMONSTRATION COMPLETE";
-
-            scanDescription.textContent =
-                "Visual demonstration finished. AI verification is not connected yet.";
-
-            setTimeout(() => {
-                window.location.href = "/results.html";
-            }, 2500);
-        }
-
-    }, 100);
-}
-
-
-// ERROR MESSAGE
-function showError() {
-
-    scanTitle.textContent = "MEDIA NOT FOUND";
-
-    scanDescription.textContent =
-        "Please return to the detection page and upload your media again.";
-
+    scanTitle.textContent = "ANALYSIS FAILED";
+    scanDescription.textContent = message;
     scanStatus.textContent = "SCAN UNAVAILABLE";
 
-    scanVisual.textContent = "Unable to retrieve uploaded media.";
+    scanVisual.textContent = message;
 
     scanProgress.style.width = "0%";
     scanPercentage.textContent = "0%";
+
+    if (analysisModules) {
+        analysisModules.innerHTML = `
+            <div class="analysis-module">
+                <h3>AI ANALYSIS</h3>
+                <p>${message}</p>
+            </div>
+        `;
+    }
+
 }
