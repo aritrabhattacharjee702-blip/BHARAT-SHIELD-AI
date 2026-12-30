@@ -2,7 +2,7 @@
 // BHARAT SHIELD AI - REAL AI SCANNING SYSTEM
 // ==========================================
 
-const API_URL = "https://acrylic-comparing-fitted-pieces.trycloudflare.com/predict";
+const API_URL = "https://recipient-reverence-compacter.ngrok-free.dev/predict";
 
 const scanTitle = document.getElementById("scanTitle");
 const scanDescription = document.getElementById("scanDescription");
